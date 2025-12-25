@@ -1,0 +1,69 @@
+[gd_scene load_steps=10 format=3 uid="uid://dadx2b2aomedj"]
+
+[ext_resource type="PackedScene" path="res://scenes/arena/arena.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/arena/bumper.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_car.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://dvxkrtpey0duf" path="res://scenes/ui/hud.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://cjoh4c3s843wl" path="res://scenes/ui/popup.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cheat_sheet.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://ffnj1voyq06g" path="res://scenes/ui/pause_menu.tscn" id="7"]
+[ext_resource type="Script" uid="uid://i3wklyeoh3p5" path="res://scripts/main/game.gd" id="8"]
+[ext_resource type="PackedScene" uid="uid://c0yb2o20sjnav" path="res://scenes/ui/end_round_popup.tscn" id="9_se30j"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("8")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Arena" parent="World" instance=ExtResource("1")]
+position = Vector2(640, 400)
+
+[node name="BumperA" parent="World/Arena" instance=ExtResource("2")]
+position = Vector2(-160, -80)
+
+[node name="BumperB" parent="World/Arena" instance=ExtResource("2")]
+position = Vector2(120, 120)
+
+[node name="BumperC" parent="World/Arena" instance=ExtResource("2")]
+position = Vector2(0, 200)
+
+[node name="PlayerCar" parent="World" instance=ExtResource("3")]
+position = Vector2(640, 400)
+
+[node name="Targets" type="Node2D" parent="World"]
+
+[node name="Camera2D" type="Camera2D" parent="World"]
+position = Vector2(640, 400)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="UI" instance=ExtResource("4")]
+offset_bottom = 0.0
+grow_horizontal = 2
+
+[node name="TutorialPopup" parent="UI" instance=ExtResource("5")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CheatSheet" parent="UI" instance=ExtResource("6")]
+visible = false
+layout_mode = 3
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("7")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndRoundPopup" parent="UI" instance=ExtResource("9_se30j")]
+visible = false
+
+[node name="StatusLabel" type="Label" parent="UI"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1

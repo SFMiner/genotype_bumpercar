@@ -1,0 +1,16 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://ulowfjs1grra"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0cw6y"]
+bg_color = Color(0.9372549, 0.96862745, 0.972549, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+shadow_color = Color(0.48235294, 0.7607843, 0.78039217, 1)
+shadow_size = 12
+
+[resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/font_sizes/font_size = 22
+Button/styles/normal = SubResource("StyleBoxFlat_0cw6y")
+Label/font_sizes/font_size = 22

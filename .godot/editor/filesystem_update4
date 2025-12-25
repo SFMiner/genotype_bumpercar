@@ -1,0 +1,9 @@
+res://scenes/targets/target.tscn
+res://scripts/autoload/trait_data.gd
+res://scripts/autoload/game_manager.gd
+res://scripts/main/game.gd
+res://scripts/targets/target.gd
+res://scenes/player/player_car.tscn
+res://scenes/ui/PopupTheme.tres
+res://scripts/player/player_car.gd
+res://scripts/ui/pause_menu.gd

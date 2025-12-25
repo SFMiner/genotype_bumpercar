@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="PhysicsMaterial" id="2"]
+bounce = 0.8
+friction = 0.2
+
+[node name="Arena" type="Node2D"]
+
+[node name="Wall" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("2")
+
+[node name="CollisionBoundary" type="CollisionPolygon2D" parent="Wall"]
+build_mode = 1
+polygon = PackedVector2Array( 0, -360, 127.279, -336.947, 245.746, -270, 311.769, -180, 360, 0, 311.769, 180, 245.746, 270, 127.279, 336.947, 0, 360, -127.279, 336.947, -245.746, 270, -311.769, 180, -360, 0, -311.769, -180, -245.746, -270, -127.279, -336.947 )
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Floor" type="Polygon2D" parent="Visual"]
+color = Color(0.26, 0.26, 0.28, 1)
+polygon = PackedVector2Array( 0, -360, 127.279, -336.947, 245.746, -270, 311.769, -180, 360, 0, 311.769, 180, 245.746, 270, 127.279, 336.947, 0, 360, -127.279, 336.947, -245.746, 270, -311.769, 180, -360, 0, -311.769, -180, -245.746, -270, -127.279, -336.947 )
+
+[node name="Ring" type="Line2D" parent="Visual"]
+width = 8.0
+default_color = Color(0.1, 0.14, 0.49, 1)
+points = PackedVector2Array( 0, -360, 127.279, -336.947, 245.746, -270, 311.769, -180, 360, 0, 311.769, 180, 245.746, 270, 127.279, 336.947, 0, 360, -127.279, 336.947, -245.746, 270, -311.769, 180, -360, 0, -311.769, -180, -245.746, -270, -127.279, -336.947, 0, -360 )
+closed = true
