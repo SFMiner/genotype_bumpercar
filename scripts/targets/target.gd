@@ -13,7 +13,6 @@ func _ready() -> void:
 	linear_damp = 0.1
 	angular_damp = 1.0
 	contact_monitor = true
-	
 	max_contacts_reported = 8
 	body_entered.connect(_on_area_body_entered)
 
