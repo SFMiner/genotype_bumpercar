@@ -31,6 +31,7 @@ func _on_resume_pressed() -> void:
 
 func _on_restart_pressed() -> void:
 	get_tree().paused = false
+	GameManager.restart_level()
 	get_tree().reload_current_scene()
 
 func _on_quit_pressed() -> void:

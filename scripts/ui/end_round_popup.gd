@@ -16,8 +16,10 @@ func _ready() -> void:
 	set_process_unhandled_input(false)
 
 
-func open(score) -> void:
+func open(score: float, title: String = "Round Over!", button_text: String = "CLOSE") -> void:
 	_is_open = true
+	round_over.text = title
+	$Panel/CloseButton.text = button_text
 	star1.modulate= Color(0.147,0.147,0.147)
 	star2.modulate= Color(0.147,0.147,0.147)
 	star3.modulate= Color(0.147,0.147,0.147)

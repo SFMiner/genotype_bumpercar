@@ -7,11 +7,9 @@ signal level_completed
 signal game_over
 signal round_ended(score: float)
 
-enum Mode { TUTORIAL_LEVEL_1, TUTORIAL_LEVEL_2, ENDLESS }
-
-var mode: Mode = Mode.TUTORIAL_LEVEL_1
 var AudMan : AudioManager = AudioManagerClass.new() 
-	
+
+var level: int = 1
 var coins: int = 0
 var goal_coins: int = 20
 
@@ -22,37 +20,44 @@ var round_max_score: float = 1.0
 var round_start_coins: int = 0
 var round_damage_taken: float = 0.0
 var round_active: bool = true
-var round_number: int = 1
 
 # Energy drain params (from GDD)
 const PASSIVE_DRAIN_PER_SEC := 0.5
 const BASE_MOVEMENT_DRAIN_PER_SEC := 0.8
+const HEALTH_BONUS_ON_ADVANCE := 10.0
 
 var seen_traits: Dictionary = {} # trait_key -> bool
 var popups_enabled: bool = true
 
-func reset_for_mode(new_mode: Mode) -> void:
-	mode = new_mode
+# === LEVEL FLOW ===
+## Fresh run starting at `new_level` (menu / debug gate). Also resets tutorial popups.
+func reset_for_level(new_level: int) -> void:
+	level = maxi(1, new_level)
+	seen_traits.clear()
+	popups_enabled = true
+	health = 100.0
+	_reset_level_state()
+
+## Level cleared: next level, coins restart at 0, energy refilled, small health bonus.
+func advance_level() -> void:
+	level += 1
+	health = min(100.0, health + HEALTH_BONUS_ON_ADVANCE)
+	_reset_level_state()
+
+## Lost (or manual restart): replay the current level from a clean slate.
+func restart_level() -> void:
+	health = 100.0
+	_reset_level_state()
+
+func _reset_level_state() -> void:
+	goal_coins = LevelRules.goal_for_level(level)
 	coins = 0
 	energy = 100.0
-	health = 100.0
 	round_start_energy = energy
 	round_max_score = max(1.0, round_start_energy)
 	round_start_coins = coins
 	round_damage_taken = 0.0
 	round_active = true
-	round_number = 1
-	seen_traits.clear()
-	popups_enabled = true
-
-	match mode:
-		Mode.TUTORIAL_LEVEL_1:
-			goal_coins = 20
-		Mode.TUTORIAL_LEVEL_2:
-			goal_coins = 30
-		Mode.ENDLESS:
-			goal_coins = 50
-
 	emit_signal("resources_changed", coins, energy, health, goal_coins)
 
 func damage_multiplier() -> float:
@@ -68,6 +73,7 @@ func apply_energy_drain(is_moving: bool, delta: float) -> void:
 	energy = max(0.0, energy - drain * delta)
 	emit_signal("resources_changed", coins, energy, health, goal_coins)
 	if energy <= 0.0:
+		round_active = false
 		emit_signal("game_over")
 
 func begin_round(max_coin_value: int) -> void:
@@ -76,15 +82,6 @@ func begin_round(max_coin_value: int) -> void:
 	round_max_score = max(1.0, float(max_coin_value) + round_start_energy)
 	round_damage_taken = 0.0
 	round_active = true
-
-func start_next_round() -> void:
-	energy = 100.0
-	health = min(100.0, health + 10.0)
-	round_start_energy = energy
-	round_damage_taken = 0.0
-	round_active = true
-	round_number += 1
-	emit_signal("resources_changed", coins, energy, health, goal_coins)
 
 func end_round() -> float:
 	if not round_active:
@@ -122,7 +119,7 @@ func apply_effect_from_genotype(genotype: String) -> void:
 
 	_maybe_popup_for_genotype(genotype)
 
-	if coins >= goal_coins:
+	if coins >= goal_coins and round_active:
 		emit_signal("level_completed")
 
 func _maybe_popup_for_genotype(genotype: String) -> void:

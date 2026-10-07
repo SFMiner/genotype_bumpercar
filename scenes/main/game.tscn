@@ -1,7 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://dadx2b2aomedj"]
+[gd_scene load_steps=9 format=3 uid="uid://dadx2b2aomedj"]
 
 [ext_resource type="PackedScene" path="res://scenes/arena/arena.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/arena/bumper.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/player/player_car.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://dvxkrtpey0duf" path="res://scenes/ui/hud.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://cjoh4c3s843wl" path="res://scenes/ui/popup.tscn" id="5"]
@@ -17,15 +16,6 @@ script = ExtResource("8")
 
 [node name="Arena" parent="World" instance=ExtResource("1")]
 position = Vector2(640, 400)
-
-[node name="BumperA" parent="World/Arena" instance=ExtResource("2")]
-position = Vector2(-160, -80)
-
-[node name="BumperB" parent="World/Arena" instance=ExtResource("2")]
-position = Vector2(120, 120)
-
-[node name="BumperC" parent="World/Arena" instance=ExtResource("2")]
-position = Vector2(0, 200)
 
 [node name="PlayerCar" parent="World" instance=ExtResource("3")]
 position = Vector2(640, 400)
