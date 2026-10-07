@@ -18,4 +18,5 @@ Source of truth: `docs/genotype_bumpers_gdd.md`; feature checklist: `README.md`.
 ## Conventions
 - Tabs, full type hints, no `:=` on untyped RHS, `x if c else y`, `# === SECTION ===` headers.
 - Code-built UI over hand-edited .tscn; .tscn can't hold comments; Control children of containers need `layout_mode = 2`.
-- `.godot/` is tracked in git: don't hand-edit it.
+- `.godot/` is gitignored (editor cache); `.gitattributes` forces LF.
+- Clear levels weight Dollar targets and add extras to make goals reachable, but zygosity is dealt from a 25/50/25 bag. Never convert targets to `dd`: heterozygotes are the core of the drill.
